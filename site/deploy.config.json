@@ -1,0 +1,55 @@
+{
+  "configured": true,
+  "pluginName": "harness-spi-registry",
+  "repository": "https://github.com/Helms-AI/harness-spi-registry",
+  "marketplace": "Helms-AI/marketplace",
+  "marketplaceAlias": "ryanhelms",
+  "sitePath": "site",
+  "pluginPath": ".",
+  "cloudflare": {
+    "workerName": "harness-spi-registry-site",
+    "customDomain": "harness-spi-registry.helms.ai",
+    "compatibilityDate": "2026-11-01"
+  },
+  "docs": {
+    "format": "okf-0.2",
+    "root": "docs",
+    "mounts": [
+      {
+        "id": "components",
+        "label": "Skills & Commands",
+        "kind": "plugin-components",
+        "skillsPath": "skills"
+      }
+    ],
+    "checkInCi": true,
+    "strictLooseDocs": true
+  },
+  "rulebook": {
+    "hub": "helms-ai",
+    "remote": "https://github.com/Helms-AI/rulebook_hub.git",
+    "checkInCi": true
+  },
+  "orgDeps": {
+    "scope": "@helms-ai",
+    "registry": "https://npm.pkg.github.com",
+    "dirs": [
+      ".",
+      "site"
+    ],
+    "commitMode": "pr"
+  },
+  "vault": {
+    "repository": "Helms-AI/plugin-deploy-vault",
+    "file": "vault/deploy-secrets.enc.json",
+    "workflow": "provision-repo.yml"
+  },
+  "requiredSecrets": [
+    "CLOUDFLARE_API_TOKEN",
+    "CLOUDFLARE_ACCOUNT_ID",
+    "PACKAGES_READ_TOKEN"
+  ],
+  "requiredDependabotSecrets": [
+    "PACKAGES_READ_TOKEN"
+  ]
+}
