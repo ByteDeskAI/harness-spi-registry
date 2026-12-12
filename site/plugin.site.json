@@ -1,0 +1,85 @@
+{
+  "name": "harness-spi-registry",
+  "displayName": "Harness SPI Registry",
+  "version": "0.1.0",
+  "headline": "Build from a verified contract",
+  "summary": "Explore Harness SPI registries, generate a typed client and contribute contracts with conformance tests.",
+  "marketplace": "Helms-AI/marketplace",
+  "marketplaceAlias": "ryanhelms",
+  "repository": "https://github.com/Helms-AI/harness-spi-registry",
+  "license": "MIT",
+  "customDomain": "harness-spi-registry.helms.ai",
+  "harnesses": [
+    {
+      "id": "claude",
+      "label": "Claude Code",
+      "command": "/plugin marketplace add Helms-AI/marketplace\n/plugin install harness-spi-registry@ryanhelms",
+      "note": "Run each command separately, then restart Claude Code."
+    },
+    {
+      "id": "codex",
+      "label": "OpenAI Codex",
+      "command": "codex plugin marketplace add Helms-AI/marketplace && codex plugin add harness-spi-registry@ryanhelms",
+      "note": "Start a new session. If the catalog is already registered, run the second command only."
+    },
+    {
+      "id": "antigravity",
+      "label": "Google Antigravity",
+      "command": "cp -R plugins/harness-spi-registry ~/.gemini/config/plugins/harness-spi-registry",
+      "note": "From a marketplace checkout, copy into an unused plugin directory and restart."
+    },
+    {
+      "id": "mcp",
+      "label": "Other MCP clients",
+      "command": "node /absolute/path/to/scripts/registry.mts mcp",
+      "note": "Use Node 24 or newer and set the working directory to your project."
+    }
+  ],
+  "capabilities": [
+    {
+      "kind": "skill",
+      "name": "harness-spi-registry",
+      "summary": "Choose a contract and review its operations, lifecycle and test coverage."
+    },
+    {
+      "kind": "mcp",
+      "name": "registry_inspect",
+      "summary": "Check the exact revision and SHA-256 hashes of the contract and tests."
+    },
+    {
+      "kind": "mcp",
+      "name": "registry_generate",
+      "summary": "Generate TypeScript, Python or Go clients and a lockfile."
+    },
+    {
+      "kind": "mcp",
+      "name": "registry_prepare",
+      "summary": "Review both files and the destination before opening a draft pull request."
+    }
+  ],
+  "quickstart": [
+    {
+      "title": "Search the registry from a checkout",
+      "command": "node scripts/registry.mts search --query messaging"
+    },
+    {
+      "title": "Inspect the contract and conformance tests",
+      "command": "node scripts/registry.mts inspect --id agent-messaging@1 --version 1.3.0"
+    },
+    {
+      "title": "Generate a TypeScript client in a new directory",
+      "command": "node scripts/registry.mts generate --mode develop --id agent-messaging@1 --version 1.3.0 --lang ts --out messaging-client"
+    },
+    {
+      "title": "Verify the lockfile",
+      "command": "node scripts/registry.mts verify --dir messaging-client"
+    }
+  ],
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-12",
+      "summary": "Discover registries, verify revisions, generate clients and propose reviewed contract and TCK pairs."
+    }
+  ]
+}

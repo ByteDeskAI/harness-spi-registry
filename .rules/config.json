@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "initialized": true,
+  "scope": "project",
+  "harnesses": [
+    "claude",
+    "codex",
+    "antigravity"
+  ],
+  "agentsMdMode": "generated",
+  "claudeOnDemand": "skill",
+  "claudeManual": "skill",
+  "codexIndex": true,
+  "hubs": [
+    {
+      "enabled": true,
+      "name": "helms-ai",
+      "remote": "github:Helms-AI/rulebook_hub",
+      "packs": [
+        "plugin-full"
+      ],
+      "include": [],
+      "exclude": []
+    }
+  ]
+}

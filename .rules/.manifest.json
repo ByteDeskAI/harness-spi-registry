@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "files": [
+    ".agents/rules/hub--rulebook-global-hub--stacks--helms-console-ui.md",
+    ".agents/rules/hub--rulebook-global-hub--stacks--plugin-authoring.md",
+    ".agents/rules/hub--rulebook-global-hub--stacks--react-vite-plugin-site.md",
+    ".agents/rules/hub--rulebook-global-hub--workflows--cloudflare-static-deploy.md",
+    ".agents/rules/hub--rulebook-global-hub--workflows--marketplace-vendoring.md",
+    ".agents/rules/hub--rulebook-global-hub--workflows--okf-documentation.md",
+    ".agents/rules/hub--rulebook-global-hub--workflows--release-and-versioning.md",
+    ".claude/rules/hub/rulebook-global-hub/stacks/helms-console-ui.md",
+    ".claude/rules/hub/rulebook-global-hub/stacks/plugin-authoring.md",
+    ".claude/rules/hub/rulebook-global-hub/stacks/react-vite-plugin-site.md",
+    ".claude/rules/hub/rulebook-global-hub/workflows/cloudflare-static-deploy.md",
+    ".claude/rules/hub/rulebook-global-hub/workflows/okf-documentation.md",
+    ".claude/settings.json",
+    ".claude/skills/rule-hub--rulebook-global-hub--workflows--marketplace-vendoring/SKILL.md",
+    ".claude/skills/rule-hub--rulebook-global-hub--workflows--release-and-versioning/SKILL.md",
+    ".codex/rules/rulebook-git-guardrails.rules",
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "managedSettingsEntries": {
+    ".claude/settings.json": {
+      "allow": [],
+      "ask": [],
+      "deny": [
+        "Bash(git commit --no-verify*)",
+        "Bash(git commit -n*)"
+      ]
+    }
+  }
+}
