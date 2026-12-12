@@ -1,12 +1,84 @@
 {
-  "node scripts/registry.mts init --mode develop --id @helms-ai/community-example@1 --out draft\nnode scripts/registry.mts validate --mode develop --dir draft\nnode scripts/registry.mts prepare --mode contribute --dir draft": "Scaffold @helms-ai/community-example@1 in draft and validate it in develop mode. Prepare the contribution for review and show me its digest.",
-  "node scripts/registry.mts submit --mode contribute --dir draft --approve \"$REVIEWED_DIGEST\"\nnode scripts/registry.mts status --mode contribute --number \"$PR_NUMBER\"": "Submit draft using only the operator-approved digest in REVIEWED_DIGEST. Check the contribution status for PR_NUMBER.",
+  "node scripts/registry.mts init --mode develop --id @helms-ai/community-example@1 --out draft\nnode scripts/registry.mts validate --mode develop --dir draft\nnode scripts/registry.mts prepare --mode contribute --dir draft": {
+    "harnessPrompt": "Scaffold @helms-ai/community-example@1 in draft and validate it in develop mode. Prepare the contribution for review and show me its digest.",
+    "steps": [
+      {
+        "harnessPrompt": "Use the Harness SPI Registry in develop mode to scaffold @helms-ai/community-example@1 in the draft directory.",
+        "command": "node scripts/registry.mts init --mode develop --id @helms-ai/community-example@1 --out draft"
+      },
+      {
+        "harnessPrompt": "Validate the contract and conformance test files in draft using develop mode. Report the validation results.",
+        "command": "node scripts/registry.mts validate --mode develop --dir draft"
+      },
+      {
+        "harnessPrompt": "Prepare the files in draft for contribution. Show me the proposed public destination, file contents and approval digest without submitting anything.",
+        "command": "node scripts/registry.mts prepare --mode contribute --dir draft"
+      }
+    ]
+  },
+  "node scripts/registry.mts submit --mode contribute --dir draft --approve \"$REVIEWED_DIGEST\"\nnode scripts/registry.mts status --mode contribute --number \"$PR_NUMBER\"": {
+    "harnessPrompt": "Submit draft using only the operator-approved digest in REVIEWED_DIGEST. Check the contribution status for PR_NUMBER.",
+    "steps": [
+      {
+        "harnessPrompt": "Only after I approve the exact public disclosure, submit draft using the digest in REVIEWED_DIGEST. Stop if the files or destination changed. Open a draft contribution pull request and report its number.",
+        "command": "node scripts/registry.mts submit --mode contribute --dir draft --approve \"$REVIEWED_DIGEST\""
+      },
+      {
+        "harnessPrompt": "Check the review and merge status of the contribution pull request identified by PR_NUMBER.",
+        "command": "node scripts/registry.mts status --mode contribute --number \"$PR_NUMBER\""
+      }
+    ]
+  },
   "node scripts/registry.mts export --mode develop --dir draft --out handoff": "Export the draft contract and tests to a new handoff directory for manual review.",
   "codex plugin marketplace add Helms-AI/marketplace\ncodex plugin add harness-spi-registry@ryanhelms": "Add Helms-AI/marketplace to Codex and install Harness SPI Registry.",
   "node scripts/registry.mts discover --registry http://127.0.0.1:4173": "Read the registry manifest and contribution policy from http://127.0.0.1:4173.",
-  "node scripts/registry.mts search --query messaging\nnode scripts/registry.mts providers --query agent-messaging\nnode scripts/registry.mts versions --id agent-messaging@1\nnode scripts/registry.mts inspect --id agent-messaging@1 --version 1.3.0": "Search for messaging contracts and agent-messaging providers. List revisions for agent-messaging@1 and inspect version 1.3.0.",
-  "node scripts/registry.mts generate --mode develop --id agent-messaging@1 --version 1.3.0 --lang ts --out messaging-client\nnode scripts/registry.mts verify --dir messaging-client": "Generate a TypeScript client for agent-messaging@1 version 1.3.0 in messaging-client, then verify its lockfile.",
-  "npm install --save ../harness-spi\nnpx tsc --noEmit --strict --noUncheckedIndexedAccess --noImplicitOverride --skipLibCheck --allowImportingTsExtensions --target es2024 --module NodeNext --types node messaging-client/*.mts": "Install the sibling harness-spi package as a dependency. Strictly type-check the messaging client’s NodeNext modules for ES2024 without emitting files.",
+  "node scripts/registry.mts search --query messaging\nnode scripts/registry.mts providers --query agent-messaging\nnode scripts/registry.mts versions --id agent-messaging@1\nnode scripts/registry.mts inspect --id agent-messaging@1 --version 1.3.0": {
+    "harnessPrompt": "Search for messaging contracts and agent-messaging providers. List revisions for agent-messaging@1 and inspect version 1.3.0.",
+    "steps": [
+      {
+        "harnessPrompt": "Search the Harness SPI Registry for contracts matching “messaging” and show the results.",
+        "command": "node scripts/registry.mts search --query messaging"
+      },
+      {
+        "harnessPrompt": "Find providers in the Harness SPI Registry matching “agent-messaging”. Show their metadata without invoking them.",
+        "command": "node scripts/registry.mts providers --query agent-messaging"
+      },
+      {
+        "harnessPrompt": "List the published revisions of the agent-messaging@1 contract channel.",
+        "command": "node scripts/registry.mts versions --id agent-messaging@1"
+      },
+      {
+        "harnessPrompt": "Inspect agent-messaging@1 revision 1.3.0. Show its operation schemas, publisher, trust level and conformance tests.",
+        "command": "node scripts/registry.mts inspect --id agent-messaging@1 --version 1.3.0"
+      }
+    ]
+  },
+  "node scripts/registry.mts generate --mode develop --id agent-messaging@1 --version 1.3.0 --lang ts --out messaging-client\nnode scripts/registry.mts verify --dir messaging-client": {
+    "harnessPrompt": "Generate a TypeScript client for agent-messaging@1 version 1.3.0 in messaging-client, then verify its lockfile.",
+    "steps": [
+      {
+        "harnessPrompt": "Generate a TypeScript client for agent-messaging@1 revision 1.3.0 in an unused messaging-client directory using develop mode.",
+        "command": "node scripts/registry.mts generate --mode develop --id agent-messaging@1 --version 1.3.0 --lang ts --out messaging-client"
+      },
+      {
+        "harnessPrompt": "Verify the generated client in messaging-client against its lockfile and report any mismatches.",
+        "command": "node scripts/registry.mts verify --dir messaging-client"
+      }
+    ]
+  },
+  "npm install --save ../harness-spi\nnpx tsc --noEmit --strict --noUncheckedIndexedAccess --noImplicitOverride --skipLibCheck --allowImportingTsExtensions --target es2024 --module NodeNext --types node messaging-client/*.mts": {
+    "harnessPrompt": "Install the sibling harness-spi package as a dependency. Strictly type-check the messaging client’s NodeNext modules for ES2024 without emitting files.",
+    "steps": [
+      {
+        "harnessPrompt": "From the application root, add the sibling checkout at ../harness-spi as a saved npm dependency.",
+        "command": "npm install --save ../harness-spi"
+      },
+      {
+        "harnessPrompt": "Type-check messaging-client/*.mts without emitting files. Use strict TypeScript, unchecked indexed access and override checks, ES2024, NodeNext, Node types and TypeScript import extensions. Skip declaration-file checks.",
+        "command": "npx tsc --noEmit --strict --noUncheckedIndexedAccess --noImplicitOverride --skipLibCheck --allowImportingTsExtensions --target es2024 --module NodeNext --types node messaging-client/*.mts"
+      }
+    ]
+  },
   "diff --mode develop --before prior --dir draft": "Compare the draft contract with prior and explain any compatibility changes.",
   "go test ./...": "Run all Go tests in the current module.",
   "help --mode contribute": "Show every registry command available in contribute mode.",
