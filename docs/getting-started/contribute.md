@@ -6,11 +6,9 @@ status: stable
 tags: [registry, contribute, harness-spi]
 generated:
   by: "process:registry-guide"
-  at: "2026-12-12T22:28:00Z"
+  at: "2026-12-12T22:35:00Z"
 stale_after: "2027-06-12T00:00:00Z"
 ---
-
-# Contribute a contract
 
 Start with [discovery](overview.md). Check whether the registry advertises a contribution policy and whether an existing contract could cover your use case.
 

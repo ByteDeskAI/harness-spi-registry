@@ -6,11 +6,9 @@ status: stable
 tags: [registry, overview, harness-spi]
 generated:
   by: "process:registry-guide"
-  at: "2026-12-12T22:28:00Z"
+  at: "2026-12-12T22:35:00Z"
 stale_after: "2027-06-12T00:00:00Z"
 ---
-
-# Build a client from a contract
 
 A contract describes the operations an application may call. A technology compatibility kit (TCK) contains example checks for implementations. The registry stores these documents. A provider supplies the behavior at runtime.
 
@@ -41,6 +39,29 @@ node scripts/registry.mts verify --dir messaging-client
 ```
 
 Change `ts` to `go` or `py` and choose another unused output directory for each client. Inspect the generated models and bindings, review generated code before use and connect a provider appropriate for your environment. No provider is invoked by the plugin. See the [framework developer guide](https://harness-spi.helms.ai/docs) for provider integration.
+
+## Integrate the generated code
+
+The TypeScript file `spi-binding.mts` imports `harness-spi` and `harness-spi/types`. Make the SDK available to your **application** as a workspace dependency. Installing the Registry plugin alone leaves your application dependencies unchanged.
+
+For a local npm project with a sibling checkout of [Harness SPI 0.11.0](https://github.com/Helms-AI/harness-spi/tree/87a13b997c4731af6ec10ae6ba83a44855eddb32), run these commands from the application root. The example assumes TypeScript and Node type definitions are available in the project.
+
+```sh
+npm install --save ../harness-spi
+npx tsc --noEmit --strict --noUncheckedIndexedAccess --noImplicitOverride --skipLibCheck --allowImportingTsExtensions --target es2024 --module NodeNext --types node messaging-client/*.mts
+```
+
+Use a linked source checkout during development and compile or bundle the application for distribution. Node can refuse to strip types from raw TypeScript inside an installed dependency. Inspect the generated files first. After review, run only the fixture suite for your language in the corresponding output directory.
+
+| Target | Fixture checks |
+| --- | --- |
+| TypeScript | `node --test contract.test.mts` |
+| Python | `python3 -m unittest test_contract.py` |
+| Go | `go test ./...` |
+
+These checks exercise mock providers. Test the application against its actual provider separately.
+
+## Verify upgrades
 
 Commit the generated Harness SPI lockfile alongside the client. Verification re-fetches the pinned revision from the configured registry and compares its URLs and hashes with the lock. An integrity check compares bytes against the registry's own declarations. It cannot establish that the registry itself is trustworthy. Verify publisher identity separately.
 

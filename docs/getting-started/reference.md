@@ -6,11 +6,9 @@ status: stable
 tags: [registry, reference, harness-spi]
 generated:
   by: "process:registry-guide"
-  at: "2026-12-12T22:28:00Z"
+  at: "2026-12-12T22:35:00Z"
 stale_after: "2027-06-12T00:00:00Z"
 ---
-
-# CLI and MCP reference
 
 Call `node scripts/registry.mts ACTION --field value` or use an MCP tool named `registry_ACTION` with the same string fields. Square brackets mark optional fields. Read is the default. Develop includes read actions. Contribute includes both earlier modes. MCP exposes only enabled actions.
 

@@ -11,3 +11,5 @@ site/.hallmark/
 .env
 .env.*
 .DS_Store
+
+.vite/
