@@ -1,0 +1,161 @@
+{
+  "node scripts/registry.mts init --mode develop --id @helms-ai/community-example@1 --out draft\nnode scripts/registry.mts validate --mode develop --dir draft\nnode scripts/registry.mts prepare --mode contribute --dir draft": "Scaffold @helms-ai/community-example@1 in draft and validate it in develop mode. Prepare the contribution for review and show me its digest.",
+  "node scripts/registry.mts submit --mode contribute --dir draft --approve \"$REVIEWED_DIGEST\"\nnode scripts/registry.mts status --mode contribute --number \"$PR_NUMBER\"": "Submit draft using only the operator-approved digest in REVIEWED_DIGEST. Check the contribution status for PR_NUMBER.",
+  "node scripts/registry.mts export --mode develop --dir draft --out handoff": "Export the draft contract and tests to a new handoff directory for manual review.",
+  "codex plugin marketplace add Helms-AI/marketplace\ncodex plugin add harness-spi-registry@ryanhelms": "Add Helms-AI/marketplace to Codex and install Harness SPI Registry.",
+  "node scripts/registry.mts discover --registry http://127.0.0.1:4173": "Read the registry manifest and contribution policy from http://127.0.0.1:4173.",
+  "node scripts/registry.mts search --query messaging\nnode scripts/registry.mts providers --query agent-messaging\nnode scripts/registry.mts versions --id agent-messaging@1\nnode scripts/registry.mts inspect --id agent-messaging@1 --version 1.3.0": "Search for messaging contracts and agent-messaging providers. List revisions for agent-messaging@1 and inspect version 1.3.0.",
+  "node scripts/registry.mts generate --mode develop --id agent-messaging@1 --version 1.3.0 --lang ts --out messaging-client\nnode scripts/registry.mts verify --dir messaging-client": "Generate a TypeScript client for agent-messaging@1 version 1.3.0 in messaging-client, then verify its lockfile.",
+  "npm install --save ../harness-spi\nnpx tsc --noEmit --strict --noUncheckedIndexedAccess --noImplicitOverride --skipLibCheck --allowImportingTsExtensions --target es2024 --module NodeNext --types node messaging-client/*.mts": "Install the sibling harness-spi package as a dependency. Strictly type-check the messaging client’s NodeNext modules for ES2024 without emitting files.",
+  "diff --mode develop --before prior --dir draft": "Compare the draft contract with prior and explain any compatibility changes.",
+  "go test ./...": "Run all Go tests in the current module.",
+  "help --mode contribute": "Show every registry command available in contribute mode.",
+  "node --test contract.test.mts": "Run the generated TypeScript contract tests with Node.",
+  "node scripts/pin-runtime.mts --source ../harness-spi --commit \"$FULL_COMMIT\"": "Pin the runtime to FULL_COMMIT in the adjacent Harness SPI checkout.",
+  "node scripts/registry.mts ACTION --field value": "Help me choose a registry action and pass the named fields it requires.",
+  "node scripts/registry.mts help": "List the available registry commands and arguments.",
+  "npm ci && npm run verify": "Install the locked dependencies and run all verification checks.",
+  "npm run site:test": "Run the website verification suite.",
+  "python3 -m unittest test_contract.py": "Run the generated Python contract tests with unittest.",
+  "discover": {
+    "harnessPrompt": "Show the selected Harness SPI registry, its capabilities and its rules for contributing contracts.",
+    "command": "node scripts/registry.mts discover",
+    "mcp": "{\"name\":\"registry_discover\",\"arguments\":{}}"
+  },
+  "registry_discover": {
+    "harnessPrompt": "Show the selected Harness SPI registry, its capabilities and its rules for contributing contracts.",
+    "command": "node scripts/registry.mts discover",
+    "mcp": "{\"name\":\"registry_discover\",\"arguments\":{}}"
+  },
+  "search": {
+    "harnessPrompt": "Search the Harness SPI registry for contracts matching “messaging” and show the matches.",
+    "command": "node scripts/registry.mts search --query messaging",
+    "mcp": "{\"name\":\"registry_search\",\"arguments\":{\"query\":\"messaging\"}}"
+  },
+  "registry_search": {
+    "harnessPrompt": "Search the Harness SPI registry for contracts matching “messaging” and show the matches.",
+    "command": "node scripts/registry.mts search --query messaging",
+    "mcp": "{\"name\":\"registry_search\",\"arguments\":{\"query\":\"messaging\"}}"
+  },
+  "providers": {
+    "harnessPrompt": "Find providers matching agent-messaging in the registry. Show their metadata without running them.",
+    "command": "node scripts/registry.mts providers --query agent-messaging",
+    "mcp": "{\"name\":\"registry_providers\",\"arguments\":{\"query\":\"agent-messaging\"}}"
+  },
+  "registry_providers": {
+    "harnessPrompt": "Find providers matching agent-messaging in the registry. Show their metadata without running them.",
+    "command": "node scripts/registry.mts providers --query agent-messaging",
+    "mcp": "{\"name\":\"registry_providers\",\"arguments\":{\"query\":\"agent-messaging\"}}"
+  },
+  "versions": {
+    "harnessPrompt": "List all revisions of agent-messaging@1 with their trust and lifecycle status.",
+    "command": "node scripts/registry.mts versions --id agent-messaging@1",
+    "mcp": "{\"name\":\"registry_versions\",\"arguments\":{\"id\":\"agent-messaging@1\"}}"
+  },
+  "registry_versions": {
+    "harnessPrompt": "List all revisions of agent-messaging@1 with their trust and lifecycle status.",
+    "command": "node scripts/registry.mts versions --id agent-messaging@1",
+    "mcp": "{\"name\":\"registry_versions\",\"arguments\":{\"id\":\"agent-messaging@1\"}}"
+  },
+  "inspect": {
+    "harnessPrompt": "Verify the hashes for agent-messaging@1 revision 1.3.0 and show its contract and any available conformance tests.",
+    "command": "node scripts/registry.mts inspect --id agent-messaging@1 --version 1.3.0",
+    "mcp": "{\"name\":\"registry_inspect\",\"arguments\":{\"id\":\"agent-messaging@1\",\"version\":\"1.3.0\"}}"
+  },
+  "registry_inspect": {
+    "harnessPrompt": "Verify the hashes for agent-messaging@1 revision 1.3.0 and show its contract and any available conformance tests.",
+    "command": "node scripts/registry.mts inspect --id agent-messaging@1 --version 1.3.0",
+    "mcp": "{\"name\":\"registry_inspect\",\"arguments\":{\"id\":\"agent-messaging@1\",\"version\":\"1.3.0\"}}"
+  },
+  "verify": {
+    "harnessPrompt": "Check the lockfile in messaging-client against the selected registry. Report any changes in the pinned URLs or hashes.",
+    "command": "node scripts/registry.mts verify --dir messaging-client",
+    "mcp": "{\"name\":\"registry_verify\",\"arguments\":{\"dir\":\"messaging-client\"}}"
+  },
+  "registry_verify": {
+    "harnessPrompt": "Check the lockfile in messaging-client against the selected registry. Report any changes in the pinned URLs or hashes.",
+    "command": "node scripts/registry.mts verify --dir messaging-client",
+    "mcp": "{\"name\":\"registry_verify\",\"arguments\":{\"dir\":\"messaging-client\"}}"
+  },
+  "generate": {
+    "harnessPrompt": "Verify agent-messaging@1 revision 1.3.0 and generate a TypeScript client and lockfile in a new messaging-client directory.",
+    "command": "node scripts/registry.mts generate --mode develop --id agent-messaging@1 --version 1.3.0 --lang ts --out messaging-client",
+    "mcp": "{\"name\":\"registry_generate\",\"arguments\":{\"id\":\"agent-messaging@1\",\"version\":\"1.3.0\",\"lang\":\"ts\",\"out\":\"messaging-client\"}}"
+  },
+  "registry_generate": {
+    "harnessPrompt": "Verify agent-messaging@1 revision 1.3.0 and generate a TypeScript client and lockfile in a new messaging-client directory.",
+    "command": "node scripts/registry.mts generate --mode develop --id agent-messaging@1 --version 1.3.0 --lang ts --out messaging-client",
+    "mcp": "{\"name\":\"registry_generate\",\"arguments\":{\"id\":\"agent-messaging@1\",\"version\":\"1.3.0\",\"lang\":\"ts\",\"out\":\"messaging-client\"}}"
+  },
+  "init": {
+    "harnessPrompt": "Create a new draft directory with a starter contract and conformance tests for @helms-ai/community-example@1.",
+    "command": "node scripts/registry.mts init --mode develop --id @helms-ai/community-example@1 --out draft",
+    "mcp": "{\"name\":\"registry_init\",\"arguments\":{\"id\":\"@helms-ai/community-example@1\",\"out\":\"draft\"}}"
+  },
+  "registry_init": {
+    "harnessPrompt": "Create a new draft directory with a starter contract and conformance tests for @helms-ai/community-example@1.",
+    "command": "node scripts/registry.mts init --mode develop --id @helms-ai/community-example@1 --out draft",
+    "mcp": "{\"name\":\"registry_init\",\"arguments\":{\"id\":\"@helms-ai/community-example@1\",\"out\":\"draft\"}}"
+  },
+  "validate": {
+    "harnessPrompt": "Lint the contract in draft and check that its conformance tests match the contract ID, version and operations.",
+    "command": "node scripts/registry.mts validate --mode develop --dir draft",
+    "mcp": "{\"name\":\"registry_validate\",\"arguments\":{\"dir\":\"draft\"}}"
+  },
+  "registry_validate": {
+    "harnessPrompt": "Lint the contract in draft and check that its conformance tests match the contract ID, version and operations.",
+    "command": "node scripts/registry.mts validate --mode develop --dir draft",
+    "mcp": "{\"name\":\"registry_validate\",\"arguments\":{\"dir\":\"draft\"}}"
+  },
+  "diff": {
+    "harnessPrompt": "Validate the contract and tests in prior and draft. Compare the draft contract with prior and flag compatibility changes.",
+    "command": "node scripts/registry.mts diff --mode develop --before prior --dir draft",
+    "mcp": "{\"name\":\"registry_diff\",\"arguments\":{\"before\":\"prior\",\"dir\":\"draft\"}}"
+  },
+  "registry_diff": {
+    "harnessPrompt": "Validate the contract and tests in prior and draft. Compare the draft contract with prior and flag compatibility changes.",
+    "command": "node scripts/registry.mts diff --mode develop --before prior --dir draft",
+    "mcp": "{\"name\":\"registry_diff\",\"arguments\":{\"before\":\"prior\",\"dir\":\"draft\"}}"
+  },
+  "export": {
+    "harnessPrompt": "Validate draft and copy only contract.json and tck.json into a new handoff directory for manual delivery.",
+    "command": "node scripts/registry.mts export --mode develop --dir draft --out handoff",
+    "mcp": "{\"name\":\"registry_export\",\"arguments\":{\"dir\":\"draft\",\"out\":\"handoff\"}}"
+  },
+  "registry_export": {
+    "harnessPrompt": "Validate draft and copy only contract.json and tck.json into a new handoff directory for manual delivery.",
+    "command": "node scripts/registry.mts export --mode develop --dir draft --out handoff",
+    "mcp": "{\"name\":\"registry_export\",\"arguments\":{\"dir\":\"draft\",\"out\":\"handoff\"}}"
+  },
+  "prepare": {
+    "harnessPrompt": "Preview the public proposal from draft. Show the exact files, registry, destination, branch, path and approval digest before I decide whether to submit.",
+    "command": "node scripts/registry.mts prepare --mode contribute --dir draft",
+    "mcp": "{\"name\":\"registry_prepare\",\"arguments\":{\"dir\":\"draft\"}}"
+  },
+  "registry_prepare": {
+    "harnessPrompt": "Preview the public proposal from draft. Show the exact files, registry, destination, branch, path and approval digest before I decide whether to submit.",
+    "command": "node scripts/registry.mts prepare --mode contribute --dir draft",
+    "mcp": "{\"name\":\"registry_prepare\",\"arguments\":{\"dir\":\"draft\"}}"
+  },
+  "submit": {
+    "harnessPrompt": "Only after I approve the exact public proposal from draft and supply its reviewed digest outside the tool, use my public fork or create one, create a branch and open a draft PR. Stop if the proposal changed. Return the PR link.",
+    "command": "node scripts/registry.mts submit --mode contribute --dir draft --approve \"${REVIEWED_DIGEST:?Approve the reviewed public proposal and set REVIEWED_DIGEST}\"",
+    "mcp": "{\"name\":\"registry_submit\",\"arguments\":{\"dir\":\"draft\"}}"
+  },
+  "registry_submit": {
+    "harnessPrompt": "Only after I approve the exact public proposal from draft and supply its reviewed digest outside the tool, use my public fork or create one, create a branch and open a draft PR. Stop if the proposal changed. Return the PR link.",
+    "command": "node scripts/registry.mts submit --mode contribute --dir draft --approve \"${REVIEWED_DIGEST:?Approve the reviewed public proposal and set REVIEWED_DIGEST}\"",
+    "mcp": "{\"name\":\"registry_submit\",\"arguments\":{\"dir\":\"draft\"}}"
+  },
+  "status": {
+    "harnessPrompt": "Show the current state, draft flag and merge status of pull request #123 in the configured contribution repository.",
+    "command": "node scripts/registry.mts status --mode contribute --number 123",
+    "mcp": "{\"name\":\"registry_status\",\"arguments\":{\"number\":\"123\"}}"
+  },
+  "registry_status": {
+    "harnessPrompt": "Show the current state, draft flag and merge status of pull request #123 in the configured contribution repository.",
+    "command": "node scripts/registry.mts status --mode contribute --number 123",
+    "mcp": "{\"name\":\"registry_status\",\"arguments\":{\"number\":\"123\"}}"
+  },
+  "/plugins": "Open the plugin manager in this harness so I can review and enable installed plugins."
+}
