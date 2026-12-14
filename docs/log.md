@@ -1,5 +1,9 @@
 # Documentation Log
 
+## 2026-12-14
+
+- Added canonical `operations.spec.json` (`OperationSpec v1`) declaring all 14 `registry_*` operations, vendored it in `vendor.json`, added read-only guard support (`HARNESS_SPI_REGISTRY_READ_ONLY=true`, `--read-only`, and `x-mcp-read-only`) in [CLI and MCP reference](getting-started/reference.md), and added a 5-layer conformance test gate.
+
 ## 2026-12-13
 
 - Synced the shared Rulebook guidance with the current Helms AI package names and GitHub organization.

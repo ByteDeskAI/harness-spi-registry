@@ -14,6 +14,7 @@
     "scripts/registry.mts",
     "runtime",
     "runtime.lock.json",
+    "operations.spec.json",
     ".mcp.json",
     "mcp_config.json"
   ]
