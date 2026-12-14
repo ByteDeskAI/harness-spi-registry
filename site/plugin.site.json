@@ -2,8 +2,8 @@
   "name": "harness-spi-registry",
   "displayName": "Harness SPI Registry",
   "version": "0.2.0",
-  "headline": "Build from a verified contract",
-  "summary": "Explore Harness SPI registries, generate a typed client and contribute contracts with conformance tests.",
+  "headline": "Find a contract your app can use",
+  "summary": "Browse Harness SPI registries, check how a contract works and generate a typed client. You can also contribute a contract with tests of your own.",
   "marketplace": "Helms-AI/marketplace",
   "marketplaceAlias": "ryanhelms",
   "repository": "https://github.com/Helms-AI/harness-spi-registry",
@@ -15,14 +15,14 @@
       "label": "Claude Code",
       "harnessPrompt": "Add Helms-AI/marketplace to Claude Code and install Harness SPI Registry from the ryanhelms catalog.",
       "command": "/plugin marketplace add Helms-AI/marketplace\n/plugin install harness-spi-registry@ryanhelms",
-      "note": "Run each command separately, then restart Claude Code."
+      "note": "Add the marketplace first. Once the plugin is installed, restart Claude Code."
     },
     {
       "id": "codex",
       "label": "OpenAI Codex",
       "harnessPrompt": "Add Helms-AI/marketplace to Codex and install Harness SPI Registry from the ryanhelms catalog.",
       "command": "codex plugin marketplace add Helms-AI/marketplace && codex plugin add harness-spi-registry@ryanhelms",
-      "note": "Start a new session. If the catalog is already registered, run the second command only."
+      "note": "Start a new session. If the catalog is already registered, just install the plugin."
     },
     {
       "id": "antigravity",
