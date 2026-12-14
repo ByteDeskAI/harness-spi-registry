@@ -15,7 +15,7 @@
       "label": "Claude Code",
       "harnessPrompt": "Add Helms-AI/marketplace to Claude Code and install Harness SPI Registry from the ryanhelms catalog.",
       "command": "/plugin marketplace add Helms-AI/marketplace\n/plugin install harness-spi-registry@ryanhelms",
-      "note": "Run each command separately, then restart Claude Code."
+      "note": "Add the marketplace first. Once the plugin is installed, restart Claude Code."
     },
     {
       "id": "codex",
