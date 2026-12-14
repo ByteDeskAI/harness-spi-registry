@@ -39,6 +39,7 @@ Call `node scripts/registry.mts ACTION --field value` or use an MCP tool named `
 | --approve | HARNESS_SPI_REGISTRY_APPROVAL | No submission permitted |
 | --require-signature | HARNESS_SPI_REGISTRY_REQUIRE_SIGNATURE | Verify Ed25519 signature when JWKS is advertised; set `1` to fail closed on unsigned registries |
 | --pinned-kid | HARNESS_SPI_REGISTRY_PINNED_KID | Accept any advertised Ed25519 key in JWKS; pin a specific key ID to fail closed on key changes |
+| --read-only | HARNESS_SPI_REGISTRY_READ_ONLY | Set `true` or `1` (or pass `x-mcp-read-only: true` in request metadata/headers) to hide and block write operations (`init`, `generate`, `export`, `submit`) even in `develop` or `contribute` modes |
 
 Restart the MCP server after configuration changes. Approval is supplied by the operator outside tool arguments. Clear the digest after submission. A digest binds the proposed change and does not authenticate the person approving it. Keep shell and process configuration under your own control.
 

@@ -2,7 +2,7 @@
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { fields, official, Registry, type Fields } from '../lib/registry.mts';
-import { available, execute, rpc, type Settings } from '../lib/tools.mts';
+import { available, execute, isReadOnly, rpc, type Settings } from '../lib/tools.mts';
 
 async function main(): Promise<void> {
   const {positionals,values} = parseArgs({args:process.argv.slice(2),allowPositionals:true,options:{
@@ -12,6 +12,7 @@ async function main(): Promise<void> {
     repository: { type: 'string' },
     'pinned-kid': { type: 'string' },
     'require-signature': { type: 'boolean' },
+    'read-only': { type: 'boolean' },
     id: { type: 'string' },
     version: { type: 'string' },
     query: { type: 'string' },
@@ -24,7 +25,7 @@ async function main(): Promise<void> {
     out: { type: 'string' },
     number: { type: 'string' },
   }});
-  const {registry,mode,approve,repository,'pinned-kid':pinnedKid,'require-signature':requireSignature,...args} = values;
+  const {registry,mode,approve,repository,'pinned-kid':pinnedKid,'require-signature':requireSignature,'read-only':readOnlyFlag,...args} = values;
   const action = positionals[0] ?? 'help';
   if (positionals.length > 1) throw Error('Use one action followed by named flags');
   const settings: Settings = {
@@ -35,8 +36,9 @@ async function main(): Promise<void> {
     mode:String(mode ?? process.env.HARNESS_SPI_REGISTRY_MODE ?? 'read'),
     trusted:typeof repository === 'string' ? repository : process.env.HARNESS_SPI_REGISTRY_REPOSITORY,
     approval:typeof approve === 'string' ? approve : process.env.HARNESS_SPI_REGISTRY_APPROVAL,
+    ...(readOnlyFlag === true ? { readOnly: true } : {}),
   };
-  const actions = available(settings.mode);
+  const actions = available(settings.mode, isReadOnly(settings));
   if (action === 'help') {
     console.log(JSON.stringify({usage:'node scripts/registry.mts <action> [--registry URL] [--mode read|develop|contribute] [--require-signature] [--pinned-kid KID] [--repository URL] [--approve SHA256] [--field value]',actions},null,2));
     return;
