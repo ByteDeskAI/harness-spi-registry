@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Documented the [live SPI delivery test](getting-started/reference.md#test-spi-delivery) for checking GitHub App access without releasing a plugin.
+
 - [Version 0.2.3](index.md) — Use @helms-ai/tokens 0.15.3.
 
 - Documented how [dependency updates](getting-started/reference.md#dependency-updates) verify published SPI revisions, refresh npm lockfiles and release a single patch through a checked pull request.

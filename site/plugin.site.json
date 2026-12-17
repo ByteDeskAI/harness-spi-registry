@@ -41,6 +41,11 @@
   ],
   "capabilities": [
     {
+      "kind": "deploy",
+      "name": "spi-probe.yml",
+      "summary": "Confirm GitHub App delivery from Harness SPI without updating dependencies."
+    },
+    {
       "kind": "skill",
       "name": "harness-spi-registry",
       "summary": "Choose a contract and review its operations, lifecycle and test coverage."
