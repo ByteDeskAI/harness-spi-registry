@@ -6,8 +6,8 @@ status: stable
 tags: [registry, reference, harness-spi]
 generated:
   by: "process:registry-guide"
-  at: "2026-12-17T16:47:00Z"
-stale_after: "2027-06-17T00:00:00Z"
+  at: "2026-12-17T21:45:00Z"
+stale_after: "2027-06-17T21:45:00Z"
 ---
 
 Call `node scripts/registry.mts ACTION --field value` or use an MCP tool named `registry_ACTION` with the same string fields. Square brackets mark optional fields. Read is the default. Develop includes read actions. Contribute includes both earlier modes. MCP exposes only enabled actions.
@@ -65,3 +65,9 @@ The `sync-ryanhelms-deps` workflow runs at 07:00 UTC daily, on manual dispatch f
 When dependencies change, the workflow prepares one patch release, verifies the Forge plan digest and opens or updates the `chore/registry-dependencies` pull request with the Registry-scoped sync App. The plugin, site build and Plugin Forge checks must pass. The workflow waits for outstanding reviews and checks that the base and head still match before a squash merge. If checks or approvals are pending at timeout, the PR remains open. After resolving the issue, rerun the workflow from `main` or wait for the next daily run. A merge triggers normal site deployment and marketplace vendoring.
 
 See [installation](installation.md), [development](overview.md) and [reviewed submissions](contribute.md).
+
+## Test SPI delivery
+
+Run [Probe SPI delivery](https://github.com/Helms-AI/harness-spi/actions/workflows/probe-spi.yml) on `main` in Harness SPI. It requests a separate App token with Contents write access for each consumer and sends one `harness-spi-probe` event to each. The run ID and attempt identify the pair of receipts.
+
+The Receive SPI probe workflow checks the App bot identity, source, destination and probe ID. It needs no checkout, secrets or repository permissions. Find the matching ID in the Actions run title and summary. This event cannot start a dependency update or publish a release. Use the separate replay workflow to exercise dependency changes in disposable checkouts.
