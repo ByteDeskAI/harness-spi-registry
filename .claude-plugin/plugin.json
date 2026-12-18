@@ -1,12 +1,12 @@
 {
   "name": "harness-spi-registry",
   "version": "0.2.3",
-  "description": "Find contracts, generate typed clients and propose tested registry contributions.",
+  "description": "ByteDeskAI · Harness SPI Registry — Find reusable service contracts and generate clients pinned to a chosen version.",
   "author": {
     "name": "Helms AI"
   },
-  "repository": "https://github.com/Helms-AI/harness-spi-registry",
-  "homepage": "https://harness-spi-registry.helms.ai",
+  "repository": "https://github.com/ByteDeskAI/harness-spi-registry",
+  "homepage": "https://bytedesk.ai/open-source/harness-spi-registry",
   "license": "MIT",
   "keywords": [
     "harness-spi-registry",
